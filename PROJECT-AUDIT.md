@@ -18,7 +18,7 @@ Audit date: 2026-12-25
 ## Required media
 - Unit 02 intro video: user-designated file beginning `SaveClip.App_AQP9diUr...`
 - Unit 03 intro video: user-designated file beginning `SaveClip.App_AQOt8vzq...`
-- Chemistry pre-entry promotional video: user-designated attached video (confirm exact asset mapping before publishing).
+- Chemistry pre-entry promotional video: identify whether one of the two supplied MP4s is intended for this role or whether it is a separate asset; do not assume.
 
 ## Chemistry learning experience requirements
 - Keep every source heading identified by the blue bar and preserve all educational content.
@@ -41,7 +41,7 @@ Audit date: 2026-12-25
 - Build and test the learning apps only after source PDF and video assets are available and verified.
 
 ## Next implementation sequence
-1. Obtain and verify the four exact source PDFs and three required video assets.
+1. Obtain and verify the four exact source PDFs and the two assigned MP4 files and the separately identified chemistry promotional clip (if distinct).
 2. Extract the complete PDF text and identify blue-bar lesson headings.
 3. Preserve source content as structured data.
 4. Build the chemistry unit as the first complete reference implementation.
