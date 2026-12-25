@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b46"><title>La Baste Education | المتابعة الزمنية لتحول كيميائي</title>
+<style>
+:root{--bg:#f3f6fa;--panel:#fff;--ink:#172b40;--muted:#64758a;--accent:#1675b9;--line:#dce5ee;--soft:#eaf4fb;--shadow:0 10px 30px #17324d12}
+[data-theme=dark]{--bg:#101b28;--panel:#192838;--ink:#edf5fc;--muted:#a8b8c8;--accent:#65b9f2;--line:#2c4053;--soft:#203b50;--shadow:0 10px 30px #0004}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+header{background:linear-gradient(125deg,#0d263d,#174f75);color:#fff;padding:26px max(20px,calc((100vw - 1180px)/2));}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:800;letter-spacing:.4px}.brand small{display:block;font-weight:400;color:#c9e3f5}
+h1{font-size:clamp(1.4rem,3vw,2.2rem);margin:20px 0 5px}.sub{color:#d1e7f7;margin:0}
+.toolbar{max-width:1180px;margin:18px auto;padding:0 18px;display:flex;gap:10px;flex-wrap:wrap}
+button,input{font:inherit}button{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:9px 14px;border-radius:12px;cursor:pointer}button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}button:hover{filter:brightness(.97)}
+input[type=search]{flex:1;min-width:220px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:10px 14px}
+.layout{max-width:1180px;margin:0 auto;padding:0 18px 50px;display:grid;grid-template-columns:280px minmax(0,1fr);gap:20px}
+aside,.content{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+aside{padding:16px;align-self:start;position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto}
+aside h2{font-size:1rem;margin:0 0 12px}.nav{display:grid;gap:5px}.nav button{text-align:right;border:0;background:transparent;padding:8px 10px;font-size:.9rem}.nav button.active,.nav button:hover{background:var(--soft);color:var(--accent)}
+.progress{height:8px;background:var(--line);border-radius:20px;overflow:hidden;margin:8px 0}.progress span{display:block;height:100%;background:var(--accent);width:0}
+.content{padding:clamp(18px,3vw,32px);min-height:480px}.eyebrow{color:var(--accent);font-weight:700;font-size:.86rem}.section-title{margin:4px 0 18px;font-size:1.55rem}
+.entry{border:1px solid var(--line);border-radius:14px;padding:15px;margin:12px 0;background:var(--panel)}.entry h3{margin:0 0 7px;font-size:1.04rem}.entry p{margin:5px 0}.formula{direction:ltr;text-align:center;font-family:Georgia,serif;font-size:1.18rem;background:var(--soft);padding:12px;border-radius:10px;overflow-wrap:anywhere}
+.meta{color:var(--muted);font-size:.9rem}.tag{display:inline-block;background:var(--soft);color:var(--accent);padding:2px 9px;border-radius:20px;font-size:.82rem;margin:3px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.empty{padding:35px;text-align:center;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:20px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}aside{position:static;max-height:unset}.nav{grid-template-columns:repeat(2,minmax(0,1fr))}.top{align-items:flex-start;flex-direction:column}}
+</style></head>
+<body>
+<header><div class="top"><div class="brand">LA BASTE EDUCATION <small>التعلّم بطريقة أوضح</small></div><span>منصة المراجعة التفاعلية</span></div>
+<h1>المتابعة الزمنية لتحول كيميائي</h1><p class="sub">محتوى الوحدة منظّم حسب أقسام المصدر الأصلي، مع بحث وحفظ التقدم.</p></header>
+<div class="toolbar"><input id="search" type="search" placeholder="ابحث داخل الدروس والمفاهيم…"><button id="theme">الوضع الليلي</button><button id="reset">إعادة ضبط التقدم</button></div>
+<div class="layout"><aside><h2>فهرس الوحدة</h2><div class="progress"><span id="progressBar"></span></div><div class="meta" id="progressText">0 / 17 أقسام مكتملة</div><div class="nav" id="nav"></div></aside>
+<main class="content" id="content" aria-live="polite"></main></div>
+<footer>La Baste Education · نسخة تعليمية مستقلة · يحفظ التقدم محلياً على هذا الجهاز</footer>
+<script>
+const STORE='labaste-unit01-progress-v1',BOOK='labaste-unit01-bookmarks-v1';
+let unit=null,done=new Set(JSON.parse(localStorage.getItem(STORE)||'[]')),bookmarks=new Set(JSON.parse(localStorage.getItem(BOOK)||'[]')),current=0;
+const $=s=>document.querySelector(s);
+function save(){localStorage.setItem(STORE,JSON.stringify([...done]));localStorage.setItem(BOOK,JSON.stringify([...bookmarks]));updateProgress()}
+function updateProgress(){$('#progressBar').style.width=(done.size/unit.sections.length*100)+'%';$('#progressText').textContent=done.size+' / '+unit.sections.length+' أقسام مكتملة'}
+function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderValue(obj){if(typeof obj==='string')return '<p>'+esc(obj)+'</p>';if(Array.isArray(obj))return obj.map(renderValue).join('');if(!obj||typeof obj!=='object')return '';
+let out='';for(const [k,v] of Object.entries(obj)){if(k==='term')out+='<h3>'+esc(v)+'</h3>';else if(k==='equation'||k==='formula')out+='<div class="formula">'+esc(v)+'</div>';else if(k==='definition'||k==='explanation'||k==='description')out+='<p>'+esc(v)+'</p>';else if(k==='symbol'||k==='unit'||k==='value')out+='<span class="tag">'+esc(k)+': '+esc(v)+'</span>';else if(Array.isArray(v))out+='<div>'+v.map(renderValue).join('')+'</div>';else if(typeof v==='object')out+='<div class="entry">'+renderValue(v)+'</div>';else out+='<p><b>'+esc(k)+':</b> '+esc(v)+'</p>'}return out}
+function renderNav(filter=''){const nav=$('#nav');nav.innerHTML='';unit.sections.forEach((s,i)=>{if(filter&&!s.title.includes(filter))return;const b=document.createElement('button');b.textContent=(done.has(s.id)?'✓ ':'')+s.title;b.className=i===current?'active':'';b.onclick=()=>show(i);nav.append(b)})}
+function show(i){current=i;const s=unit.sections[i];$('#content').innerHTML='<div class="eyebrow">القسم '+(i+1)+' من '+unit.sections.length+'</div><h2 class="section-title">'+esc(s.title)+'</h2>'+s.content.map(x=>'<div class="entry">'+renderValue(x)+'</div>').join('')+'<div class="actions"><button class="primary" id="complete">'+(done.has(s.id)?'إلغاء إكمال القسم':'وضع علامة مكتمل')+'</button><button id="bookmark">'+(bookmarks.has(s.id)?'إزالة العلامة المرجعية':'إضافة إلى العلامات المرجعية')+'</button>'+(i?' <button id="prev">السابق</button>':'')+(i<unit.sections.length-1?' <button id="next">التالي</button>':'')+'</div>';
+$('#complete').onclick=()=>{done.has(s.id)?done.delete(s.id):done.add(s.id);save();renderNav($('#search').value);show(i)};
+$('#bookmark').onclick=()=>{bookmarks.has(s.id)?bookmarks.delete(s.id):bookmarks.add(s.id);save();show(i)};
+if($('#prev'))$('#prev').onclick=()=>show(i-1);if($('#next'))$('#next').onclick=()=>show(i+1);renderNav($('#search').value)}
+async function init(){const r=await fetch('./unit01.json');unit=await r.json();renderNav();show(0);updateProgress()}
+$('#search').addEventListener('input',e=>{const q=e.target.value.trim();renderNav(q);if(q){const i=unit.sections.findIndex(s=>s.title.includes(q)||JSON.stringify(s.content).includes(q));if(i>=0)show(i);else $('#content').innerHTML='<div class="empty">لا توجد نتائج مطابقة في الوحدة.</div>'}});
+$('#theme').onclick=()=>{const d=document.documentElement.dataset.theme==='dark';document.documentElement.dataset.theme=d?'light':'dark';$('#theme').textContent=d?'الوضع الليلي':'الوضع النهاري';localStorage.setItem('labaste-theme',d?'light':'dark')};
+$('#reset').onclick=()=>{if(confirm('هل تريد حذف تقدم هذه الوحدة والعلامات المرجعية من هذا الجهاز؟')){done.clear();bookmarks.clear();save();renderNav();show(current)}};
+if(localStorage.getItem('labaste-theme')==='dark'){document.documentElement.dataset.theme='dark';$('#theme').textContent='الوضع النهاري'}
+init().catch(()=>$('#content').innerHTML='<div class="empty">تعذر تحميل بيانات الوحدة. تحقق من وجود unit01.json بجانب الصفحة.</div>');
+</script></body></html>
