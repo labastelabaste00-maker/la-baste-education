@@ -5,7 +5,7 @@ Audit date: 2026-12-25
 ## Repository baseline
 - Default branch: `main`
 - Working branch: `project-audit-and-rebuild`
-- Existing root files: `README.md`, `index.html`, `اقمار.pdf`, `كهرباء.pdf`, `كيمياك باك.pdf`, `كيمياك باك (2).pdf`, `نووي وحدة 5.pdf`, plus two tiny placeholder files.
+- Existing root files on `main`: `README.md`, `index.html`, `اقمار.pdf`, `كهرباء.pdf`, `الوحدة 03؛ الظواهر الكهربائية.pdf`, `كيمياك باك.pdf`, `كيمياك باك (2).pdf`, `نووي وحدة 5.pdf`, plus two tiny placeholder files. The newly added Unit 03 PDF is present on `main` (7,125,213 bytes; blob SHA `59fa9b5c1bc312127ec6a9ec82ea06974a800b08`); it is not yet present on the working branch. Its filename and repository metadata identify it as the intended Unit 03 source, but its page content still needs extraction and review.
 - The two chemistry PDF paths have the same Git blob SHA and size (5,091,383 bytes), so they are byte-identical in Git.
 - Current `index.html` is JSON data for the unit "المتابعة الزمنية لتحول كيميائي", not an HTML document. Preserve its source data before replacing or restructuring it.
 
@@ -36,12 +36,12 @@ Audit date: 2026-12-25
 - GitHub Pages content is publicly accessible; do not place protected course assets there unless public access is intended.
 
 ## Blocking items before accurate course conversion
-- The current repository tree does not contain the four newly named PDF attachments from the prior conversation or either MP4 video.
+- The correct Unit 03 PDF has now been located on `main` as `الوحدة 03؛ الظواهر الكهربائية.pdf`; it still needs to be copied to the working branch and its pages/content verified. The working branch currently does not contain this newly added PDF. The two assigned MP4 videos are still not present in the repository tree.
 - Existing PDFs must be inspected page-by-page before mapping them to units; filenames alone are not sufficient.
 - Build and test the learning apps only after source PDF and video assets are available and verified.
 
 ## Next implementation sequence
-1. Obtain and verify the four exact source PDFs and the two assigned MP4 files and the separately identified chemistry promotional clip (if distinct).
+1. Copy the verified Unit 03 source PDF from `main` to the working branch without changing `main`; obtain/verify the remaining exact source PDFs and the two assigned MP4 files and separately identify the chemistry promotional clip (if distinct).
 2. Extract the complete PDF text and identify blue-bar lesson headings.
 3. Preserve source content as structured data.
 4. Build the chemistry unit as the first complete reference implementation.
