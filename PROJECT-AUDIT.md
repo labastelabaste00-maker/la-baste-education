@@ -11,8 +11,10 @@ Audit date: 2026-12-25
 
 ## Implementation progress
 - Unit 03 source PDF is present on the working branch with the same Git blob SHA as the user's `main` upload; original `main` was not modified.
-- Unit 01 has an independent RTL HTML application at `unit-01/index.html` and its complete structured source data at `unit-01/unit01.json` (17 sections). It includes section navigation, search, completion tracking, bookmarks, and light/dark theme using local browser storage.
-- The Unit 01 app is an initial implementation and still requires browser-level QA and content verification against the original PDF.
+- Unit 01 has an independent RTL HTML application at `unit-01/index.html` and structured source data at `unit-01/unit01.json` (17 sections from the existing JSON source). It includes section navigation, search, completion tracking, bookmarks, and light/dark theme using local browser storage. Content still requires page-by-page comparison with the original PDF and browser QA.
+- Unit 02 has an independent RTL app at `unit-02/index.html` with a first-pass lesson outline in `unit-02/data.json`, based on the 12-page scanned PDF. It is not yet a complete transcription of all source details and formulas.
+- Unit 05 has an independent RTL app at `unit-05/index.html` with a first-pass outline in `unit-05/data.json`. It is not yet a complete transcription or full source-to-app verification.
+- Unit 03 has a separate PDF-reader page at `unit-03/index.html` pointing to the source PDF. The lessons have not yet been converted into an interactive learning app because the binary PDF cannot currently be extracted through the available GitHub text fetch path.
 
 ## Intended independent learning apps
 1. Unit 01 — المتابعة الزمنية لتحول كيميائي
@@ -41,15 +43,15 @@ Audit date: 2026-12-25
 - GitHub Pages content is publicly accessible; do not place protected course assets there unless public access is intended.
 
 ## Blocking items before accurate course conversion
-- The correct Unit 03 PDF has now been located on `main` as `الوحدة 03؛ الظواهر الكهربائية.pdf`; it still needs to be copied to the working branch and its pages/content verified. The working branch currently does not contain this newly added PDF. The two assigned MP4 videos are still not present in the repository tree.
+- The correct Unit 03 PDF is copied to the working branch, but its pages/content still need extraction and review. The video file beginning `SaveClip.App_AQOt8vzq...` is present in the user's Library (duplicate copies); the separately designated Unit 02 intro file beginning `SaveClip.App_AQP9diUr...` has not been located. The chemistry promotional clip is still not identified.
 - Existing PDFs must be inspected page-by-page before mapping them to units; filenames alone are not sufficient.
 - Build and test the learning apps only after source PDF and video assets are available and verified.
 
 ## Next implementation sequence
-1. Copy the verified Unit 03 source PDF from `main` to the working branch without changing `main`; obtain/verify the remaining exact source PDFs and the two assigned MP4 files and separately identify the chemistry promotional clip (if distinct).
+1. Extract and verify all pages of the four source PDFs, especially the Unit 03 PDF, and identify the missing Unit 02 intro video and chemistry promotional clip.
 2. Extract the complete PDF text and identify blue-bar lesson headings.
 3. Preserve source content as structured data.
-4. Build the chemistry unit as the first complete reference implementation.
+4. Complete and QA the Unit 01 chemistry app as the reference implementation.
 5. Build the other three independent HTML apps with subject-specific visual identities.
 6. Test navigation, media playback, progress persistence, guided experiments, individual mode, and mobile layout.
 7. Review the deployment and public-access implications before enabling GitHub Pages.
