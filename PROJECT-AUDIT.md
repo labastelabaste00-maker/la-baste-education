@@ -62,4 +62,4 @@ Scientific correction: the PDF's pH>7 classification line appears to contain a t
 - Browser QA is still required for every button, search, lesson navigation, bookmarks, progress persistence, simulations, and mobile/desktop layouts.
 - Student accounts, cloud synchronization, Telegram Mini App integration, and GitHub Pages/hosting are not configured or verified.
 - Requested intro/advertising video assets are still not confirmed in the repository.
-- No merge to `main) has been performed; continue work on `project-audit-and-rebuild` only.
+- No merge to `main` has been performed; continue work on `project-audit-and-rebuild` only.
