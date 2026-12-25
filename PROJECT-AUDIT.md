@@ -9,6 +9,11 @@ Audit date: 2026-12-25
 - The two chemistry PDF paths have the same Git blob SHA and size (5,091,383 bytes), so they are byte-identical in Git.
 - Current `index.html` is JSON data for the unit "المتابعة الزمنية لتحول كيميائي", not an HTML document. Preserve its source data before replacing or restructuring it.
 
+## Implementation progress
+- Unit 03 source PDF is present on the working branch with the same Git blob SHA as the user's `main` upload; original `main` was not modified.
+- Unit 01 has an independent RTL HTML application at `unit-01/index.html` and its complete structured source data at `unit-01/unit01.json` (17 sections). It includes section navigation, search, completion tracking, bookmarks, and light/dark theme using local browser storage.
+- The Unit 01 app is an initial implementation and still requires browser-level QA and content verification against the original PDF.
+
 ## Intended independent learning apps
 1. Unit 01 — المتابعة الزمنية لتحول كيميائي
 2. Unit 02 — تطور جملة ميكانيكية (the existing `اقمار.pdf` is to be renamed/reclassified only after verifying its contents)
