@@ -39,3 +39,27 @@ Scientific correction: the PDF's pH>7 classification line appears to contain a t
 - GitHub Pages and Telegram Mini App are not configured or verified.
 - Requested video assets have not been confirmed in the repository.
 - Never commit student credentials, secrets or private student data to this public repository.
+
+
+## Progress update — 2026-12-25
+
+### Source review and content work
+- Unit 01: `unit01.json` parses as valid JSON and contains 17 sections. The original Unit 01 PDF was not found in the visible Library listing during this pass, so its content has **not** been independently checked against the source. The existing application and data were left unchanged.
+- Unit 02: completed OCR coverage of source pages 4–12 in addition to the earlier first-three-page pass. Pages 11–12 and the formula-heavy pages 6 and 8 were visually inspected. Expanded eight topic entries in `unit-02/data.json`: Kepler laws, satellite orbits, real fall in air (drag model and terminal speed), projectile equations, uniformly accelerated motion and graph interpretation, work and energy, energy balance, and motion on an inclined plane. Data remains 15 sections.
+- Unit 03: intentionally left as the owner's responsibility, as previously requested. The existing PDF-reader placeholder remains.
+- Unit 04: extracted and reviewed the text of the complete eight-page source PDF against the standalone lesson application. The app already covered the source topics (acid/base pairs, pH, equilibrium, Ka/pKa, dominant form and indicators, pH-metric titration, and strong/weak titration cases). Added an explicit correction note for a source-table typo: at 25°C, pH = 7 is neutral and pH > 7 is basic, not acidic.
+- Unit 05: the existing 17-section nuclear-transformation dataset remains in place.
+
+### Static checks completed
+- Parsed `unit-01/unit01.json`, `unit-02/data.json`, and `unit-05/data.json` as JSON successfully; section counts are 17, 15, and 17 respectively, with no duplicate section titles.
+- Checked the four unit HTML entry points for Arabic RTL direction, viewport metadata, a script element, closing HTML tag, theme handling, and local progress storage.
+- Confirmed the data-loading references are present for Units 01, 02, and 05; Unit 04 is self-contained.
+- These are source/static checks only. No real browser automation, cross-device rendering, interaction test, accessibility audit, or production deployment was performed.
+
+### Remaining blockers / next work
+- Unit 01 source-PDF comparison remains blocked until its original PDF is made visible in the Library or supplied again.
+- Unit 02 OCR text for scanned pages can contain recognition errors; equations and diagrams still need a complete page-by-page human verification.
+- Browser QA is still required for every button, search, lesson navigation, bookmarks, progress persistence, simulations, and mobile/desktop layouts.
+- Student accounts, cloud synchronization, Telegram Mini App integration, and GitHub Pages/hosting are not configured or verified.
+- Requested intro/advertising video assets are still not confirmed in the repository.
+- No merge to `main) has been performed; continue work on `project-audit-and-rebuild` only.
