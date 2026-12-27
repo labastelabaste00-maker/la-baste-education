@@ -71,3 +71,11 @@ Scientific correction: the PDF's pH>7 classification line appears to contain a t
 - Student accounts, cloud synchronization, Telegram Mini App integration, and GitHub Pages/hosting are not configured or verified.
 - Requested intro/advertising video assets are still not confirmed in the repository.
 - No merge to `main` has been performed; continue work on `project-audit-and-rebuild` only.
+
+
+## Final static verification pass — 2026-12-27
+- Replaced the root `index.html`, which had contained a duplicate Unit 01 JSON payload despite its HTML filename, with a responsive Arabic RTL landing page linking to all five unit applications.
+- Reconciled the Unit 03 count at 11 sections in its navigation, structured data, and audit. Corrected the Unit 03 progress label from 10 to 11.
+- Rechecked the five unit HTML entry points: all contain RTL and viewport metadata, responsive CSS, theme handling, and local progress/bookmark storage. All JavaScript blocks passed a syntax-parse check; no missing static DOM selector targets or duplicate HTML IDs were found.
+- Rechecked structured data: Unit 01 JSON (17 sections), Unit 02 (15), Unit 03 (11), and Unit 05 (17) parse successfully and have no duplicate lesson titles. Unit 01 uses nested `content` records rather than a `body` field.
+- These checks do not replace browser execution. Real browser interaction, responsive rendering, accessibility, equation/diagram fidelity, and simulator numerical test cases remain unverified.
