@@ -88,3 +88,22 @@ Scientific correction: the PDF's pH>7 classification line appears to contain a t
 - Added `QA-CHECKLIST.md` with explicit automated checks, per-unit manual browser checks, source verification tasks, deployment/backend requirements, Telegram Mini App requirements, and video asset checks.
 - Linked the QA checklist from README.
 - No browser automation or live deployment was performed; those items remain explicitly unchecked in the checklist.
+
+
+## Follow-up verification — 2026-12-27
+
+### RC/RL simulator update
+- Added selectable RC capacitor charging/discharging modes using uC=E(1-e^(-t/RC)) and uC=E e^(-t/RC).
+- Added selectable RL current establishment/decay modes using i=I0(1-e^(-t/τ)) and i=I0e^(-t/τ), with I0=E/(R+r) and τ=L/(R+r).
+- Added invalid/empty input handling so old numerical results are cleared rather than left visible.
+- Independent numerical regression values were recorded in QA-CHECKLIST.md. These are equation-level checks only, not browser tests. The RL decay configuration still needs comparison with the exact source circuit/diode arrangement.
+
+### Visual source inspection (partial)
+- Unit 02: visually inspected source pages 1–4 of اقمار.pdf. Confirmed the displayed reference-frame definitions, position/velocity/acceleration vectors, central-difference velocity estimate, Newton laws, circular-motion relations, and Kepler diagrams are present in the source. Remaining pages 5–12 still require the same visual audit; no full source sign-off is claimed.
+- Unit 05: visually inspected source pages 1–4 of the 12-page nuclear transformations PDF. Confirmed nuclear notation, isotope definitions, alpha/beta decay changes, gamma emission, radioactive-family illustration, Segre N-Z diagram, and half-life/decay-constant relations. Remaining pages 5–12 still require visual review; no full source sign-off is claimed.
+
+### Video asset discovery
+- Found two Library copies of the same SaveClip.App_AQOt8vzq...mp4; SHA-256 hashes match, so they are exact duplicates, not two separate videos.
+- The video is H.264/AAC, 720×1280, 30 fps, duration about 10.15 s. A sampled frame shows a dark laboratory scene with a lit flask and glowing liquid. Its intended role (Unit 02 intro, Unit 03 intro, or advertisement) is not established from the filename/visual alone.
+- No separate Unit 02 intro or confirmed independent advertisement asset was identified in the current Library listing.
+- Unit 01 original PDF was not found in the current Library listing/search; the 17-section app data remains unverified against the original source.
