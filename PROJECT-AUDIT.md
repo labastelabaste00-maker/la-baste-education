@@ -107,3 +107,8 @@ Scientific correction: the PDF's pH>7 classification line appears to contain a t
 - The video is H.264/AAC, 720×1280, 30 fps, duration about 10.15 s. A sampled frame shows a dark laboratory scene with a lit flask and glowing liquid. Its intended role (Unit 02 intro, Unit 03 intro, or advertisement) is not established from the filename/visual alone.
 - No separate Unit 02 intro or confirmed independent advertisement asset was identified in the current Library listing.
 - Unit 01 original PDF was not found in the current Library listing/search; the 17-section app data remains unverified against the original source.
+
+
+## Unit 01 source audit — 2026-12-27
+
+The user uploaded the original 12-page Unit 01 PDF. All pages were visually inspected, including the solution-preparation diagrams, conductivity cell, redox titration apparatus, reaction-progress plots, half-life curves, kinetic collision diagrams, and final glossary pages. The existing 17-section `unit01.json` structure broadly covers the source topics. The app data was completed with purity/mass-percentage formulas and the glossary entries for instantaneous and volumetric reaction rates. A source inconsistency was found on page 2: it prints `f=V2/V1=c2/c1` beside `c1V1=c2V2`; the app now uses the algebraically consistent `f=V2/V1=c1/c2` and documents the correction. This is a source/content review, not a browser test.
