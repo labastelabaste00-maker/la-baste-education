@@ -79,3 +79,12 @@ Scientific correction: the PDF's pH>7 classification line appears to contain a t
 - Rechecked the five unit HTML entry points: all contain RTL and viewport metadata, responsive CSS, theme handling, and local progress/bookmark storage. All JavaScript blocks passed a syntax-parse check; no missing static DOM selector targets or duplicate HTML IDs were found.
 - Rechecked structured data: Unit 01 JSON (17 sections), Unit 02 (15), Unit 03 (11), and Unit 05 (17) parse successfully and have no duplicate lesson titles. Unit 01 uses nested `content` records rather than a `body` field.
 - These checks do not replace browser execution. Real browser interaction, responsive rendering, accessibility, equation/diagram fidelity, and simulator numerical test cases remain unverified.
+
+
+## Follow-up quality improvements — 2026-12-27
+- Added visible lesson-completion progress bars to Units 02 and 05; progress is recalculated from locally stored completion markers.
+- Added print-specific styles to Units 02 and 05.
+- Repaired and re-parsed both updated JavaScript blocks after the progress-bar change.
+- Added `QA-CHECKLIST.md` with explicit automated checks, per-unit manual browser checks, source verification tasks, deployment/backend requirements, Telegram Mini App requirements, and video asset checks.
+- Linked the QA checklist from README.
+- No browser automation or live deployment was performed; those items remain explicitly unchecked in the checklist.
