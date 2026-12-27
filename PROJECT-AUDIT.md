@@ -44,7 +44,7 @@ Scientific correction: the PDF's pH>7 classification line appears to contain a t
 ## Progress update — 2026-12-27
 
 ### Unit 03 implementation
-- Added `unit-03/data.json` with 10 structured lesson sections derived from the uploaded 18-page source: circuit symbols and laws, current/voltage and measurement, oscilloscope and ohmic conductors, generators, capacitor and combinations, RC charging, RC discharge and stored energy, inductor properties, RL switching and diode protection, and a formula recap.
+- Added `unit-03/data.json` with 11 structured lesson sections derived from the uploaded 18-page source, including a separate lesson on graph reading and extracting the time constant.
 - Replaced the PDF-reader placeholder with a standalone RTL learning app. Added lesson navigation, search, local progress/bookmarks, dark mode, print, a six-question quiz, an RC charging calculator/curve, and an RL current-rise calculator/curve.
 - Verified the exact original PDF path already exists on the branch (`الوحدة 03؛ الظواهر الكهربائية.pdf`); it was not overwritten or duplicated.
 - The content preserves the source's sequence and conventions. Formula diagrams and some polarity/sign conventions must still be checked visually against the source pages before release.
@@ -54,12 +54,12 @@ Scientific correction: the PDF's pH>7 classification line appears to contain a t
 ### Source review and content work
 - Unit 01: `unit01.json` parses as valid JSON and contains 17 sections. The original Unit 01 PDF was not found in the visible Library listing during this pass, so its content has **not** been independently checked against the source. The existing application and data were left unchanged.
 - Unit 02: completed OCR coverage of source pages 4–12 in addition to the earlier first-three-page pass. Pages 11–12 and the formula-heavy pages 6 and 8 were visually inspected. Expanded eight topic entries in `unit-02/data.json`: Kepler laws, satellite orbits, real fall in air (drag model and terminal speed), projectile equations, uniformly accelerated motion and graph interpretation, work and energy, energy balance, and motion on an inclined plane. Data remains 15 sections.
-- Unit 03: intentionally left as the owner's responsibility, as previously requested. The existing PDF-reader placeholder remains.
+- Unit 03: the owner's later instruction superseded the earlier decision to leave it aside. The PDF-reader placeholder was replaced by the 11-section interactive learning app described above; the original PDF remains preserved.
 - Unit 04: extracted and reviewed the text of the complete eight-page source PDF against the standalone lesson application. The app already covered the source topics (acid/base pairs, pH, equilibrium, Ka/pKa, dominant form and indicators, pH-metric titration, and strong/weak titration cases). Added an explicit correction note for a source-table typo: at 25°C, pH = 7 is neutral and pH > 7 is basic, not acidic.
 - Unit 05: the existing 17-section nuclear-transformation dataset remains in place.
 
 ### Static checks completed
-- Parsed `unit-01/unit01.json`, `unit-02/data.json`, `unit-03/data.json`, and `unit-05/data.json` as JSON successfully; section counts are 17, 15, 10, and 17 respectively, with no duplicate section titles.
+- Parsed `unit-01/unit01.json`, `unit-02/data.json`, `unit-03/data.json`, and `unit-05/data.json` as JSON successfully; section counts are 17, 15, 11, and 17 respectively, with no duplicate section titles.
 - Checked all five unit HTML entry points for Arabic RTL direction, viewport metadata, a script element, closing HTML tag, theme handling, and local progress storage.
 - Confirmed the data-loading references are present for Units 01, 02, 03, and 05; Unit 04 is self-contained.
 - These are source/static checks only. No real browser automation, cross-device rendering, interaction test, accessibility audit, or production deployment was performed.
